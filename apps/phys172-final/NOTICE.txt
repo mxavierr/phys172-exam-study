@@ -1,0 +1,6 @@
+The PHYS 172 Final uses Pyodide 0.29.4 under the Mozilla Public License 2.0.
+Source and license: https://github.com/pyodide/pyodide/tree/0.29.4
+License text: https://www.mozilla.org/MPL/2.0/
+
+Its self-hosted Python wheels include their package metadata and license notices.
+React, React DOM, KaTeX and the Fontsource font notices accompany the web build.

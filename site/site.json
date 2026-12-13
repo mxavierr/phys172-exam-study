@@ -6,7 +6,9 @@
         {"id": "exam1", "name": "Exam 1", "topics": "Momentum, forces, springs, friction, circular motion", "tag": "HW01–HW10",
          "pack": "phys172-exam1", "ns": "phys172-exam1", "total": 240},
         {"id": "exam2", "name": "Exam 2", "topics": "Work, potential energy, thermal energy, rotation", "tag": "HW11–HW15",
-         "pack": "phys172-exam2", "ns": "energy-sprint", "total": 240}
+         "pack": "phys172-exam2", "ns": "energy-sprint", "total": 240},
+        {"id": "final", "name": "Final Exam", "topics": "Cumulative mechanics, rotation, angular momentum and collisions",
+         "tag": "Modules 1–3 · 30 questions", "app": "phys172-final", "ns": "phys172-final", "total": 30}
       ]
     },
     {

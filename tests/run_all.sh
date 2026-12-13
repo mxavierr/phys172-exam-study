@@ -20,6 +20,9 @@ echo "=== PHYS 172 Exam 1"
 "$PY" -I tests/t_content.py "$E1" 300
 "$PY" -I tests/t_latex.py   "$E1" 60
 "$PY" -I tests/t_smoke.py   "$E1"
+echo "=== PHYS 172 Final"
+"$PY" -I apps/phys172-final/tests/check.py
+"$PY" tests/t_phys172final.py
 echo "=== MA 261 Exam 1"
 "$PY" -I tests/t_ma261.py   "$M1"
 echo "=== MA 261 Exam 2"
