@@ -27,12 +27,13 @@ jobs:
           python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Install test tools
         run: |
           pip install -r requirements-dev.txt
           python -m playwright install --with-deps chromium
           npm ci --no-audit --no-fund
+          npm ci --prefix apps/phys172-final --no-audit --no-fund
       - name: Build and run every check
         run: bash tests/run_all.sh
       - name: Keep the built site (download it from this run to try a branch locally)

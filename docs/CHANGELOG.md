@@ -2,6 +2,15 @@
 
 Newest first. Every published change gets an entry: what changed, why, and how it was checked.
 
+## 2026-12-12 · PHYS 172 Final
+
+* Added `/phys172/final/` with 30 practice-final positions, 63 templates, paired questions,
+  module filtering, adaptive drills and a resumable 120-minute full mock.
+* The Final runs Python question generation and grading in a browser worker on GitHub Pages.
+  IndexedDB stores progress locally and supports the reference app's version 1 JSON backups.
+* Added independent solver checks for all 63 templates and browser tests for the Pages path,
+  mobile layout, progress import and export, mock resume, and the class picker score.
+
 ## v4.1 · 2026-10-26 · MA 261 Exam 2
 * **New page `/ma261/exam2/`** (15.8, 16.1–16.6, 17.1–17.6 part 1, per the F26 calendar: Lessons 17–31), on the MA 261 engine.
 * **Content: 91 problem builders** written from the textbook exercise sets (16.1–17.6 index) and the 2015–2025 Exam 2 archive

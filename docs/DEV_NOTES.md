@@ -23,6 +23,21 @@ A pack provides: `10p_pack.js` (K, CONST_TEX, EXAM_OUT, GROUPS), `11_figs.js`, `
 tagsOf, catName, grpOf) and `pack.json` (ns, cookie, exam name, sizes, constants band, notes).
 **Adding an exam on the engine:** copy a pack, replace its content, add it to `site/site.json`, run the tests on its page.
 
+### PHYS 172 Final
+
+`apps/phys172-final/` builds `/phys172/final/` as a React app. Install its dependencies with
+`npm ci --prefix apps/phys172-final` on Node 22. The build packages the Python study engine and
+its Pyodide runtime as local assets. The app generates fresh questions, grades them and runs the
+reference scheduler inside a browser worker. SQLite snapshots live in IndexedDB. Each command
+uses a single transaction to read and, for mutations, save the snapshot. Question history keeps
+the graded question payload, so later generator edits leave past answers reviewable. Only the
+best full-length mock score is mirrored to the class picker through localStorage.
+
+The implementation is based on reference commit `ddf929c`. The seat map and archive weights
+live in `python/app/content/`. Keep those files in sync with archetype changes. Archive weights
+contain appearance counts only. The route supports version 1 PHYS 172 drill progress exports.
+The Final has dedicated checks in `tests/t_phys172final.py` and `apps/phys172-final/tests/check.py`.
+
 ## 1. Build and test
 
 ```
