@@ -2,6 +2,12 @@
 
 Newest first. Every published change gets an entry: what changed, why, and how it was checked.
 
+## 2026-12-12 · Final Exam walkthrough and skips
+
+* Added a first-visit guide to PHYS 172 Final. Returning students go straight to practice.
+* Exam Review keeps skipped questions at the end of the current pass across answers and reloads.
+* Added checks for the guide, keyboard shortcuts, study modes, topic selection and skipped questions.
+
 ## 2026-12-12 · PHYS 172 Final
 
 * Added `/phys172/final/` with 30 practice-final positions, 63 templates, paired questions,

@@ -15,6 +15,7 @@ import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import App from "./App";
 import Mock from "./Mock";
+import { Welcome } from "./Welcome";
 
 function Root() {
   const [mock, setMock] = useState(() => location.hash === "#mock");
@@ -30,6 +31,7 @@ function Root() {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
   return <>
+    <Welcome />
     <nav className="site-nav" aria-label="BoilerCram">
       <a href="../../">BoilerCram</a><span aria-hidden="true">/</span>
       <a href="../">PHYS 172</a><span aria-hidden="true">/</span>

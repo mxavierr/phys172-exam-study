@@ -382,3 +382,22 @@ article.miss { background: var(--panel); border-radius: 14px; padding: 16px 20px
 }
 .site-nav a { color: inherit; }
 .site-nav [aria-current] { font-weight: 600; }
+
+.welcome {
+  width: min(35rem, 100% - 2rem);
+  max-height: 90dvh;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.welcome::backdrop { background: rgb(20 17 13 / 60%); }
+.welcome h1 { margin: .45rem 0 1.25rem; font-size: clamp(1.45rem, 5vw, 2rem); line-height: 1.15; }
+.welcome ol { padding-left: 1.45rem; line-height: 1.45; }
+.welcome li { padding-left: .25rem; margin-bottom: .85rem; }
+.welcome li::marker { font-family: var(--mono); font-weight: 500; color: var(--given); }
+.welcome p { padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .92rem; }
+.welcome form { display: flex; justify-content: flex-end; }
+.welcome button { min-width: 7rem; }

@@ -39,6 +39,15 @@ with sync_playwright() as playwright:
     page.on("response", lambda response: errors.append(response.url) if response.status >= 400 else None)
     page.get_by_role("link", name="Final Exam", exact=False).click()
 
+    welcome = page.get_by_role("dialog", name="How to study for the final")
+    expect(welcome).to_be_visible()
+    assert welcome.evaluate("d => d.scrollWidth <= d.clientWidth")
+    page.locator(".choices").wait_for()
+    page.keyboard.press("a")
+    page.keyboard.press("n")
+    welcome.get_by_role("button", name="Got it").click()
+    expect(welcome).to_be_hidden()
+    expect(page.locator('[role="radio"][aria-checked="true"]')).to_have_count(0)
     worked = page.get_by_role("button", name="Show worked example")
     worked.wait_for()
     expect(page.get_by_text("Exam pass · practice final 1 · 1 of 30", exact=False)).to_be_visible()
@@ -59,6 +68,7 @@ with sync_playwright() as playwright:
     assert len(pair) == 2 and pair[0]["seed"] == pair[1]["seed"], pair
 
     page.reload()
+    expect(welcome).to_be_hidden()
     expect(page.get_by_text("Exam pass · practice final 2 · 2 of 30", exact=False)).to_be_visible()
     page.locator('input[type="file"]').set_input_files(
         {"name": "backup.json", "mimeType": "application/json", "buffer": backup})
@@ -68,6 +78,16 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="Module 3", exact=False).click()
     expect(page.get_by_role("button", name="Module 3", exact=False)).to_have_attribute("aria-pressed", "true")
 
+    for order in ("Easiest first", "Weakest first", "Exam review"):
+        button = page.get_by_role("button", name=order, exact=True)
+        button.click()
+        expect(button).to_have_attribute("aria-pressed", "true")
+        expect(page.get_by_role("radio").first).to_be_enabled()
+    ring = page.locator(".ring-row button").first
+    ring.click()
+    expect(page.locator(".tc-lv").first).to_be_visible()
+    ring.click()
+    expect(page.locator(".tc-lv")).to_have_count(0)
     page.get_by_role("link", name="Mock final").click()
     page.get_by_role("button", name="Start mock final").click()
     expect(page.get_by_text("Question 1 of 30")).to_be_visible()

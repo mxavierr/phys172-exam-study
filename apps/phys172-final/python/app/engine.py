@@ -206,6 +206,14 @@ def pick_archetype(con, rng: random.Random, topic: str | None = None, force: str
 
 def pick_exam(con, rng: random.Random, skip: str | None, now: float) -> tuple[str, bool, str, dict | None]:
     st = exam_state(con)
+    # Keep skipped standard problems at the back of this pass, including after reload.
+    if skip:
+        deferred = st.setdefault("deferred", [])
+        for arch_id in skip.split(","):
+            if arch_id in deferred:
+                deferred.remove(arch_id)
+            deferred.append(arch_id)
+        set_state(con, "exam_pass", st)
     arch, review, reason, tag = scheduler.pick_exam(_study_snapshot(con), rng, skip, now, st)
     if tag and content.get(arch).lever == 0 and tag["seat"] in PART_PAIRS:
         seed = _partner_seed(con, st, arch, tag)

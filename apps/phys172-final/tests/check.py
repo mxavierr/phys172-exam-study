@@ -62,4 +62,14 @@ with connect(Path(":memory:"), journal_mode="MEMORY") as con:
     fresh = dispatch(con, "newPass", None)
     assert fresh["exam"]["answered"] == [] and fresh["answered"] == prior
 
-print("PHYS 172 Final: ordered pass, guided miss, remediation streak and new pass")
+    first = practice()
+    second = dispatch(con, "next", {"mode": "exam", "skip": first["archetype"]})
+    assert "Practice Final 2 ·" in second["studyReason"]
+    grade(second)
+    for seat in range(3, 31):
+        issued = practice()
+        assert f"Practice Final {seat} ·" in issued["studyReason"]
+        grade(issued)
+    assert practice()["archetype"] == first["archetype"]
+
+print("PHYS 172 Final: ordered pass, guided miss, remediation streak, new pass and skips")

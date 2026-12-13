@@ -163,7 +163,8 @@ def pick_exam(snapshot: StudySnapshot, rng: random.Random, skip: str | None, now
     remaining = [s for s in remaining if standard[s]]
     if remaining:
         # Skip moves to the next problem; a skipped one stays in the pass and comes back after the rest.
-        seat = next((s for s in remaining if standard[s][0].id not in skipped), remaining[0])
+        deferred = {arch: i for i, arch in enumerate(exam.get("deferred", []))}
+        seat = min(remaining, key=lambda s: deferred.get(standard[s][0].id, -1))
         scope = section_seats(snapshot.sections)
         done = sum(1 for s in scope if str(s) in exam.get("results", {}))
         return (standard[seat][0].id, False, f"Exam pass · Practice Final {seat} · {done + 1} of {len(scope)}",
