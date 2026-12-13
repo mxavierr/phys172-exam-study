@@ -29,6 +29,8 @@ with sync_playwright() as playwright:
     context = browser.new_context(viewport={"width": 390, "height": 844})
     page = context.new_page()
     page.set_default_timeout(30_000)
+    # WebAssembly startup on a cold runner can exceed Playwright’s 5s assertion default.
+    expect.set_options(timeout=30_000)
     page.goto(root + "phys172/")
     expect(page.locator(".hubtile")).to_have_count(3)
     errors = []
